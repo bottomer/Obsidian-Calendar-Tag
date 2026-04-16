@@ -28,7 +28,7 @@ Makes it easier for you to check and review which areas you've focused on recent
 
 # Install
 
-1. Copy obsidian-calendar-tats to your obsidian's plugin folder.
-   - \\[valut]\\.obsidian\plugins\
+1. Copy obsidian-calendar-tags to your obsidian's plugin folder.
+   - `\[valut]\.obsidian\plugins\`
 
 2. Enable it in Options/Community plugins
