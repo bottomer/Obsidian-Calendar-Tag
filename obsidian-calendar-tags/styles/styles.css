@@ -1,0 +1,409 @@
+/* ============================================================
+   Calendar Tags Plugin — styles.css
+   支持明暗主题，使用 Obsidian CSS 变量
+   ============================================================ */
+
+/* ── 容器 ───────────────────────────────────────────────── */
+.ct-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-interface, 'Inter', sans-serif);
+  font-size: 13px;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  padding: 0;
+}
+
+/* ── 工具栏 ─────────────────────────────────────────────── */
+.ct-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ct-view-switch {
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.ct-btn-view {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ct-btn-view:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.ct-btn-view.active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.ct-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+  flex: 1;
+  text-align: center;
+}
+
+.ct-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ct-btn-nav {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ct-btn-nav:hover,
+.ct-btn-today:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.ct-btn-today {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ct-btn-refresh {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.15s;
+}
+
+.ct-btn-refresh:hover {
+  background: var(--background-modifier-hover);
+}
+
+.ct-btn-refresh.spinning {
+  animation: ct-spin 0.8s linear infinite;
+}
+
+@keyframes ct-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── 月视图网格 ──────────────────────────────────────────── */
+.ct-month-grid,
+.ct-week-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 6px;
+}
+
+.ct-week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+
+.ct-weekday-name {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 0;
+  letter-spacing: 0.03em;
+}
+
+/* ── 周行包装 ────────────────────────────────────────────── */
+.ct-week-row-wrap {
+  margin-bottom: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  transition: box-shadow 0.15s;
+}
+
+.ct-week-row-wrap:hover {
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ── 日期数字行 ──────────────────────────────────────────── */
+.ct-date-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--background-modifier-border-focus);
+}
+
+.ct-date-cell {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-right: 1px solid var(--background-modifier-border-focus);
+  transition: background 0.12s;
+}
+
+.ct-date-cell:last-child {
+  border-right: none;
+}
+
+.ct-date-cell:hover {
+  background: var(--background-modifier-hover);
+}
+
+.ct-date-number {
+  font-size: 12px;
+  font-weight: 500;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-normal);
+}
+
+.ct-today .ct-date-number {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+}
+
+.ct-other-month .ct-date-number {
+  color: var(--text-faint);
+}
+
+/* ── Tag 色条行 ──────────────────────────────────────────── */
+.ct-tag-strip-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  min-height: 22px;
+  align-items: center;
+  padding: 1px 0;
+}
+
+.ct-tag-strip-placeholder {
+  /* 空占位，不显示内容 */
+}
+
+/* ── Tag 色条（气泡） ─────────────────────────────────────── */
+.ct-tag-pill {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  transition: opacity 0.15s, filter 0.15s;
+  /* 默认：直边（中间段） */
+  border-radius: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.ct-tag-pill:hover {
+  filter: brightness(1.15);
+}
+
+/* 起始：左侧圆角 */
+.ct-tag-pill.ct-start {
+  border-radius: 9px 0 0 9px;
+  border-left-color: inherit;
+  padding-left: 8px;
+}
+
+/* 结束：右侧圆角 */
+.ct-tag-pill.ct-end {
+  border-radius: 0 9px 9px 0;
+  border-right-color: inherit;
+}
+
+/* 单日（既是起始又是结束）：完整圆角 */
+.ct-tag-pill.ct-start.ct-end {
+  border-radius: 9px;
+  border-color: inherit;
+}
+
+/* ── 周视图专属行高（更大格子） ────────────────────────────── */
+.ct-week-view-row .ct-date-row {
+  min-height: 36px;
+}
+
+.ct-week-view-row .ct-tag-strip-row {
+  min-height: 24px;
+}
+
+/* ── 当天详情面板 ─────────────────────────────────────────── */
+.ct-day-detail {
+  position: relative;
+  margin: 8px 6px;
+  padding: 12px 14px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  animation: ct-fade-in 0.15s ease;
+}
+
+@keyframes ct-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ct-detail-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: 8px;
+}
+
+.ct-detail-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.ct-detail-close:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.ct-detail-files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ct-detail-file-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ct-file-link {
+  font-size: 12px;
+  color: var(--text-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ct-file-link:hover {
+  text-decoration: underline;
+}
+
+.ct-detail-file-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ct-tag-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+.ct-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.ct-stat-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+/* ── 设置面板 ─────────────────────────────────────────────── */
+.ct-settings .ct-settings-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.ct-settings .ct-settings-empty {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* ── 滚动条美化 ──────────────────────────────────────────── */
+.ct-month-grid::-webkit-scrollbar,
+.ct-week-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ct-month-grid::-webkit-scrollbar-track,
+.ct-week-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ct-month-grid::-webkit-scrollbar-thumb,
+.ct-week-grid::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 4px;
+}
