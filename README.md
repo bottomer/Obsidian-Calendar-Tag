@@ -24,10 +24,11 @@ Makes it easier for you to check and review which areas you've focused on recent
   - Excluded Folders
   - Tag Colors
   - Rebuild Entire Vault Index
+- Please Note: Not tested on mobile device
 
 # Install
 
 1. Copy obsidian-calendar-tats to your obsidian's plugin folder.
-   - `\[valut]\.obsidian\plugins\'
+   - \\[valut]\\.obsidian\plugins\
 
 2. Enable it in Options/Community plugins
